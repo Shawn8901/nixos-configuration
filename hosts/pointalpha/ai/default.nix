@@ -34,6 +34,10 @@ in
     programs.opencode = {
       enable = true;
       enableMcpIntegration = true;
+      skills = {
+        nix-shell = ./skills/nix-shell.md;
+        graphify = "${pkgs.graphify}/${pkgs.python3.sitePackages}/graphify/skill.md";
+      };
       settings = {
         model = "llama-cpp/qwen3.8-27b";
         "plugins" = [
@@ -94,5 +98,9 @@ in
         repeat-penalty = "1.0";
       };
     };
+  };
+  systemd.services.llama-cpp-server = {
+    environment.XDG_CACHE_HOME = "/opt/llm/.cache/llama.cpp";
+    serviceConfig.CacheDirectory = "llama.cpp";
   };
 }

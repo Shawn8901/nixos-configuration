@@ -256,6 +256,13 @@
                     features = "side-by-side line-numbers decorations";
                   };
                 };
+                ignores = [
+                  ".env"
+                  ".direnv"
+                  "graphify-out"
+                  "/result*"
+                  ".envrc"
+                ];
               };
               gh = {
                 enable = true;
