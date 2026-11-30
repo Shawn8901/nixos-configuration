@@ -7,9 +7,9 @@
       "owner": "asus-linux-drivers",
       "repo": "asus-numberpad-driver",
       "branch": "master",
-      "revision": "ae5b3293681abec518b728a88da17e5e118bd4ce",
-      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/ae5b3293681abec518b728a88da17e5e118bd4ce.tar.gz",
-      "hash": "sha256-OWy+q4vP57v6v0SeSkDo2wmXsjhTFc4wE5vaI+CoTeU="
+      "revision": "ce722c40eb63551eacf6e7c6b0b6b2a8e31a6c1d",
+      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/ce722c40eb63551eacf6e7c6b0b6b2a8e31a6c1d.tar.gz",
+      "hash": "sha256-e8vmHmIQAKuo0kWKHKAGdsGPerjpk0VuLvSu22EAivI="
     },
     "disko": {
       "type": "GitHub",
@@ -17,9 +17,9 @@
       "owner": "nix-community",
       "repo": "disko",
       "branch": "master",
-      "revision": "44761d4f745b95e037458a0e57133c5700c8e320",
-      "url": "https://github.com/nix-community/disko/archive/44761d4f745b95e037458a0e57133c5700c8e320.tar.gz",
-      "hash": "sha256-D35n2Q2v1KrlF9LS/pFl8Z3EBMJW6qvPw5q4HMbXXLg="
+      "revision": "b4b178f363e2e301a6137d734414b1c0182690aa",
+      "url": "https://github.com/nix-community/disko/archive/b4b178f363e2e301a6137d734414b1c0182690aa.tar.gz",
+      "hash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ="
     },
     "home-manager": {
       "type": "GitHub",
@@ -27,16 +27,16 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "master",
-      "revision": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
-      "url": "https://github.com/nix-community/home-manager/archive/5f5abf5eb8de62d954232f3797b5bf4505656b91.tar.gz",
-      "hash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ="
+      "revision": "84b10ba48b25ae0e8a87867684e5f025f550db58",
+      "url": "https://github.com/nix-community/home-manager/archive/84b10ba48b25ae0e8a87867684e5f025f550db58.tar.gz",
+      "hash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c="
     },
     "nixpkgs": {
       "type": "Tarball",
       "fetchType": "tarball",
       "origin": "https://channel.hydra.pointjig.de/nixos-unstable-custom/nixexprs.tar.zst",
-      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1131291.f00610fb8728.tar.zst?narHash=sha256-ss9IosoO1RtFPhwIv4jBGwTwEVG8xRjNwOCYS0m0TEk=&lastModified=1795959527",
-      "hash": "sha256-ss9IosoO1RtFPhwIv4jBGwTwEVG8xRjNwOCYS0m0TEk="
+      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1132321.337cee919eaa.tar.zst?narHash=sha256-NXQzPPrFEgaz48A+yhWNqCqfjwHXUAWBCLtdMMNcPmM=&lastModified=1796053333",
+      "hash": "sha256-NXQzPPrFEgaz48A+yhWNqCqfjwHXUAWBCLtdMMNcPmM="
     },
     "preservation": {
       "type": "GitHub",
@@ -52,10 +52,10 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "f2a61a90972d0e46974cc8fdc1e54125646e3c54",
+      "revision": "27f0728ef325c41a7461534478bf933ba023a079",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-DCsKD/mpzwRsPryb1rEVfTEi3tpR8bRQBn1bh/4GP6w=",
-      "lastModified": 1795924971,
+      "hash": "sha256-c7B0X0k8Jo61Ou+sVjozOwnGEJqJ/wm3KYYutEFR5QI=",
+      "lastModified": 1796011358,
       "submodules": false
     },
     "snm": {
