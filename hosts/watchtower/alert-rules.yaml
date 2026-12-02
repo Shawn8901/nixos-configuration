@@ -1,0 +1,231 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: pointjig
+      folder: infrastructure
+      interval: 1m
+      rules:
+        - uid: bg63p4bt8wrnkd
+          title: 'pointjig: Host down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: up{instance="pointjig", job="node"}
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: bd932130d7d142c4
+          panelId: 106
+          noDataState: Alerting
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: bd932130d7d142c4
+            __panelId__: "106"
+            description: No data from pointjig's node exporter for 5m, or up=0. Host or vmagent is down — check the VM and the Uptime panel.
+            summary: 'pointjig: host down / unreachable'
+          labels:
+            service: pointjig
+            severity: critical
+          isPaused: false
+        - uid: eg63p4byl6y9sf
+          title: 'pointjig: Backup stale'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: increase(zrepl_zfs_snapshot_duration_count{instance="pointjig"}[24h])
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: bd932130d7d142c4
+          panelId: 508
+          noDataState: Alerting
+          execErrState: Error
+          for: 30m
+          annotations:
+            __dashboardUid__: bd932130d7d142c4
+            __panelId__: "508"
+            description: Backups have silently stopped for {{ $labels.filesystem }}. Check `systemctl status zrepl` and the zrepl logs panel.
+            summary: 'pointjig: no zrepl snapshot for {{ $labels.filesystem }} in 24h'
+          labels:
+            service: pointjig
+            severity: critical
+          isPaused: false
+        - uid: dg63p4c3pzfuof
+          title: 'pointjig: ZFS pool unhealthy'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: zfs_pool_health{instance="pointjig", pool="rpool"} != 0 or zfs_pool_readonly{instance="pointjig", pool="rpool"} == 1
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: bd932130d7d142c4
+          panelId: 507
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: bd932130d7d142c4
+            __panelId__: "507"
+            description: Pool health or read-only flag changed. Run `zpool status rpool` immediately — this is data-loss territory.
+            summary: 'pointjig: ZFS pool {{ $labels.pool }} is not ONLINE or is read-only'
+          labels:
+            service: pointjig
+            severity: critical
+          isPaused: false
+        - uid: eg63p4c8dan0gf
+          title: 'pointjig: Critical service down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: node_systemd_unit_state{instance="pointjig", state="active", name=~"vaultwarden.service|postgresql.service|nginx.service|zrepl.service|dovecot.service|postfix.service|knot-resolver.service"}
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: bd932130d7d142c4
+          panelId: 102
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: bd932130d7d142c4
+            __panelId__: "102"
+            description: Systemd unit {{ $labels.name }} has not been active for 5m. Check `systemctl status {{ $labels.name }}`.
+            summary: 'pointjig: {{ $labels.name }} is not active'
+          labels:
+            service: pointjig
+            severity: critical
+          isPaused: false

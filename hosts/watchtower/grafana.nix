@@ -87,6 +87,7 @@
         enable = true;
 
         alerting = {
+          rules.path = ./alert-rules.yaml;
           contactPoints.settings = {
             apiVersion = 1;
             contactPoints = [
@@ -100,10 +101,29 @@
                     settings = {
                       url = "$__env{DISCORD_HOOK}";
                       use_discord_username = false;
+                      message = "{{ template \"discord.message\" . }}";
                     };
                     disableResolveMessage = false;
                   }
                 ];
+              }
+            ];
+          };
+          templates.settings = {
+            apiVersion = 1;
+            templates = [
+              {
+                orgId = 1;
+                name = "discord";
+                template = ''
+                  {{ define "discord.message" -}}
+                  {{ if eq .Status "firing" }}🔥 **Firing**{{ else }}✅ **Resolved**{{ end }} — {{ .CommonLabels.alertname }}
+                  {{ range .Alerts -}}
+                  • {{ .Annotations.summary }}
+                  {{ end -}}
+                  {{ with (index .Alerts 0).PanelURL }}[Open panel]({{ . }}){{ else }}{{ with (index .Alerts 0).DashboardURL }}[Open dashboard]({{ . }}){{ end }}{{ end }}
+                  {{- end }}
+                '';
               }
             ];
           };
@@ -126,6 +146,19 @@
             # any updates.
           };
         };
+
+        dashboards.settings.providers = [
+          {
+            name = "infrastructure";
+            folder = "infrastructure";
+            options.path = ./dashboards/infrastructure;
+          }
+          {
+            name = "home";
+            folder = "home";
+            options.path = ./dashboards/home;
+          }
+        ];
 
         datasources.settings.datasources = [
           {
