@@ -35,7 +35,6 @@ in
         coreutils
         gitMinimal
         hostname
-        nh
         nix
         systemd
       ];
@@ -54,22 +53,57 @@ in
 
         cd "$TMP_DIR"
         echo "Building configuration..."
-        nix-build . -A $(hostname).config.system.build.toplevel
+        nix-build . -A "$(hostname).config.system.build.toplevel"
 
-        nix-env --profile /nix/var/nix/profiles/system --set $(readlink ./result)
+        toplevel="$(readlink -f ./result)"
+
+        echo "Validating system closure..."
+        for file in bin/switch-to-configuration nixos-version init sw/bin; do
+          if [ ! -e "$toplevel/$file" ]; then
+            echo "System closure validation failed: missing $toplevel/$file" >&2
+            exit 1
+          fi
+        done
+
+        run_switch_to_configuration() {
+          systemd-run \
+            --unit=nixos-rebuild-switch-to-configuration \
+            --collect \
+            --no-ask-password \
+            --quiet \
+            --service-type=exec \
+            --wait \
+            --verbose \
+            --output=cat \
+            "$@"
+        }
+
+        echo "Activating configuration..."
+        status=0
+        run_switch_to_configuration "$toplevel/bin/switch-to-configuration" test || status=$?
+
+        # 100 means the new configuration only takes effect after a reboot.
+        if [ "$status" -ne 0 ] && [ "$status" -ne 100 ]; then
+          echo "Activation failed (exit $status). Not updating the boot default." >&2
+          exit "$status"
+        fi
+
+        echo "Setting system profile..."
+        nix-env --profile /nix/var/nix/profiles/system --set $toplevel
+
+        echo "Adding configuration to the bootloader..."
+        run_switch_to_configuration "$toplevel/bin/switch-to-configuration" boot
 
         echo "Checking if a reboot is required..."
         booted="$(readlink /run/booted-system/{initrd,kernel,kernel-modules})"
-        built="$(readlink ./result/{initrd,kernel,kernel-modules})"
+        built="$toplevel/{initrd,kernel,kernel-modules})"
 
-        if [ "''${booted}" = "''${built}" ]; then
-          echo "No reboot required. Switching to the new configuration..."
-          ./result/bin/switch-to-configuration switch
-        else
-          echo "Reboot required. Switching to the new configuration and rebooting..."
-          ./result/bin/switch-to-configuration boot
+        if [ "$status" -eq 100 ] || [ "$booted" != "$built" ]; then
+          echo "Reboot required. Rebooting..."
           sleep 5
           reboot
+        else
+          echo "No reboot required. Upgrade complete."
         fi
       '';
     };
