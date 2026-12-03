@@ -31,11 +31,15 @@ in
     systemd.services.custom-auto-upgrade = {
       after = [ "network-online.target" ];
       wants = [ "network-online.target" ];
+      restartIfChanged = false;
+      unitConfig = {
+        X-StopOnRemoval = false;
+        OnSuccess = "nix-gc.service";
+      };
       path = with pkgs; [
         coreutils
         gitMinimal
         hostname
-        nh
         nix
         systemd
       ];
@@ -54,22 +58,53 @@ in
 
         cd "$TMP_DIR"
         echo "Building configuration..."
-        nix-build . -A $(hostname).config.system.build.toplevel
+        nix-build . -A "$(hostname).config.system.build.toplevel"
 
-        nix-env --profile /nix/var/nix/profiles/system --set $(readlink ./result)
+        toplevel="$(readlink -f ./result)"
+
+        echo "Sanity check, that a system configuration was built..."
+        for file in bin/switch-to-configuration nixos-version init sw/bin; do
+          if [ ! -e "$toplevel/$file" ]; then
+            echo "System closure validation failed: missing $toplevel/$file" >&2
+            exit 1
+          fi
+        done
+
+        boot_configuration () {
+          echo "Setting configuration via boot flag..."
+          echo "Setting system profile..."
+          nix-env --profile /nix/var/nix/profiles/system --set $toplevel
+          "$toplevel/bin/switch-to-configuration" boot
+          echo "Reboot required. Rebooting..."
+          sleep 5
+          reboot
+        }
+
+        activate_configuration() {
+          echo "Setting configuration via switch flag..."
+          status=0
+          "$toplevel/bin/switch-to-configuration" test || status=$?
+          # 100 means that init interface version has changed, it requires a reboot, all other exit != 0 codes indicate errors
+          if [ "$status" -ne 0 ] && [ "$status" -ne 100 ]; then
+            echo "Activation failed (exit $status). Not updating the boot default." >&2
+            exit "$status"
+          fi
+
+          echo "Setting system profile..."
+          nix-env --profile /nix/var/nix/profiles/system --set $toplevel
+          "$toplevel/bin/switch-to-configuration" switch
+        }
+
 
         echo "Checking if a reboot is required..."
         booted="$(readlink /run/booted-system/{initrd,kernel,kernel-modules})"
-        built="$(readlink ./result/{initrd,kernel,kernel-modules})"
+        built="$(readlink $toplevel/{initrd,kernel,kernel-modules})"
 
-        if [ "''${booted}" = "''${built}" ]; then
-          echo "No reboot required. Switching to the new configuration..."
-          ./result/bin/switch-to-configuration switch
+        echo "Activating configuration..."
+        if [ "$booted" != "$built" ]; then
+          boot_configuration
         else
-          echo "Reboot required. Switching to the new configuration and rebooting..."
-          ./result/bin/switch-to-configuration boot
-          sleep 5
-          reboot
+          activate_configuration
         fi
       '';
     };
