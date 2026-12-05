@@ -155,28 +155,32 @@ in
           -d '{"merge_method":"rebase"}'
         '';
         channel-update = pkgs.writeShellScriptBin "update-channel" ''
+
           TARBALL_PATH="$(${lib.getExe pkgs.jq} --raw-output '.outputs[-1].path' $HYDRA_JSON)"
           NAME="$(${lib.getExe pkgs.jq} --raw-output '.products[-1].name' $HYDRA_JSON)"
-          NIX_NAME="$(${lib.getExe pkgs.jq} --raw-output '.nixName' $HYDRA_JSON)"
           CHANNEL_DIR="/var/lib/channels/nixos-unstable-custom"
-          TARBALLS_DIR="$CHANNEL_DIR/tarballs"
-          DEST_PATH="$TARBALLS_DIR/$NAME"
+          DEST_PATH="$CHANNEL_DIR/tarballs/$NAME"
+          LAST_MODIFIED="$(${lib.getExe pkgs.jq} --raw-output '.stopTime' $HYDRA_JSON)"
+
+          cp=${lib.getExe' pkgs.coreutils "cp"}
+          chmod=${lib.getExe' pkgs.coreutils "chmod"}
+          mktemp=${lib.getExe' pkgs.coreutils "mktemp"}
+          tar=${lib.getExe pkgs.gnutar}
+          nix=${lib.getExe config.nix.package}
+          stat=${lib.getExe' pkgs.coreutils "stat"}
+          cat=${lib.getExe' pkgs.coreutils "cat"}
+          rm=${lib.getExe' pkgs.coreutils "rm"}
+          sed=${lib.getExe pkgs.gnused}
 
           if [ ! -f "$DEST_PATH" ]; then
-              cp "$TARBALL_PATH/tarballs/$NAME" "$DEST_PATH"
-              chmod 644 "$DEST_PATH"
+              echo "Copying $NAME to $DEST_PATH from $TARBALL_PATH/tarballs/$NAME"
+              $cp "$TARBALL_PATH/tarballs/$NAME" "$DEST_PATH"
+              $chmod 644 "$DEST_PATH"
           fi
-
-          TEMP_DIR=$(mktemp -d)
-          trap 'rm -rf "$TEMP_DIR"' EXIT INT TERM
-
-          tar -xf "$DEST_PATH" -C "$TEMP_DIR" --strip-components=1
-
-          NAR_HASH=$(nix hash path "$TEMP_DIR")
-          LAST_MODIFIED=$(stat -c %Y $DEST_PATH)
+          NAR_HASH=$($nix store prefetch-file --unpack file://$DEST_PATH  2>&1 | $sed -n "s/.*hash '\([^']*\)'.*/\1/p")
           PUBLIC_URL="https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/$NAME?narHash=$NAR_HASH&lastModified=$LAST_MODIFIED"
 
-          cat <<EOF > "$CHANNEL_DIR/current_header.conf"
+          $cat <<EOF > "$CHANNEL_DIR/current_header.conf"
           add_header Link '<$PUBLIC_URL>; rel="immutable"';
           EOF
 
