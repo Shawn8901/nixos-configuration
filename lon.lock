@@ -27,9 +27,9 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "master",
-      "revision": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
-      "url": "https://github.com/nix-community/home-manager/archive/40c962e04f1b4b9cc9d3c2cbffd353671569e064.tar.gz",
-      "hash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA="
+      "revision": "f06f91ad43ac40f9919a32d671feff3777260870",
+      "url": "https://github.com/nix-community/home-manager/archive/f06f91ad43ac40f9919a32d671feff3777260870.tar.gz",
+      "hash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs="
     },
     "nixpkgs": {
       "type": "Tarball",
@@ -52,10 +52,10 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "5ef15a29e9ab208a86dfd9256c16304022bf7de9",
+      "revision": "03b44cde4cd8fdccd0615a23c99c81c5d2662256",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-9Pxc5NyEwBjXO5BXDcs5V1AFUTEvvin6aBBtkJRrwdU=",
-      "lastModified": 1796443352,
+      "hash": "sha256-ulVMBAQJjP2NoA54Q1GDulzwll+NbAUl3lKQRnLWytk=",
+      "lastModified": 1796529807,
       "submodules": false
     },
     "snm": {
