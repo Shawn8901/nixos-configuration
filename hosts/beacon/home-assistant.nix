@@ -79,7 +79,10 @@ in
         xiaomi-vacuum-map-card
         apexcharts-card
       ];
-      customComponents = [
+      customComponents = with pkgs.home-assistant-custom-components; [
+        better_thermostat
+        dwd
+
         (pkgs.buildHomeAssistantComponent {
           owner = "Sdahl1234";
           domain = "intex_wa510";
