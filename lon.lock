@@ -7,9 +7,9 @@
       "owner": "asus-linux-drivers",
       "repo": "asus-numberpad-driver",
       "branch": "master",
-      "revision": "1f4d7c131c2fca17cba149dceaad2d832acde108",
-      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/1f4d7c131c2fca17cba149dceaad2d832acde108.tar.gz",
-      "hash": "sha256-4PhZGz54u08gZ6S1Uz4KAjXqtcI7dfD6oM+B6j37FKk="
+      "revision": "a823556fa5cf39d0591c6e74e0d2e6e7e8b443cd",
+      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/a823556fa5cf39d0591c6e74e0d2e6e7e8b443cd.tar.gz",
+      "hash": "sha256-K0nigjzwu6Iqs6jVD8OD0VM+evmu//Eb0U8bTvN0hPE="
     },
     "disko": {
       "type": "GitHub",
@@ -17,9 +17,9 @@
       "owner": "nix-community",
       "repo": "disko",
       "branch": "master",
-      "revision": "b4b178f363e2e301a6137d734414b1c0182690aa",
-      "url": "https://github.com/nix-community/disko/archive/b4b178f363e2e301a6137d734414b1c0182690aa.tar.gz",
-      "hash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ="
+      "revision": "4c5311618475463ea759d4a6f8db95e135e665e4",
+      "url": "https://github.com/nix-community/disko/archive/4c5311618475463ea759d4a6f8db95e135e665e4.tar.gz",
+      "hash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8="
     },
     "home-manager": {
       "type": "GitHub",
@@ -27,9 +27,9 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "master",
-      "revision": "f06f91ad43ac40f9919a32d671feff3777260870",
-      "url": "https://github.com/nix-community/home-manager/archive/f06f91ad43ac40f9919a32d671feff3777260870.tar.gz",
-      "hash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs="
+      "revision": "b477e688fdb29844e805cc87dd2417875fbdb853",
+      "url": "https://github.com/nix-community/home-manager/archive/b477e688fdb29844e805cc87dd2417875fbdb853.tar.gz",
+      "hash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ="
     },
     "nixpkgs": {
       "type": "Tarball",
@@ -74,9 +74,9 @@
       "owner": "mic92",
       "repo": "sops-nix",
       "branch": "master",
-      "revision": "d797e27c9d03344ffafabb8552549441517b04df",
-      "url": "https://github.com/mic92/sops-nix/archive/d797e27c9d03344ffafabb8552549441517b04df.tar.gz",
-      "hash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio="
+      "revision": "c60841d57ffe90c58b845298e873b63cca15afdd",
+      "url": "https://github.com/mic92/sops-nix/archive/c60841d57ffe90c58b845298e873b63cca15afdd.tar.gz",
+      "hash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc="
     },
     "valheim-nix": {
       "type": "GitHub",
