@@ -25,6 +25,8 @@
         Defaults lecture = never
       '';
 
+      services.userborn.passwordFilesLocation = "/persist/var/lib/userborn";
+
       preservation = {
         enable = true;
         preserveAt."/persist" = {
@@ -53,9 +55,6 @@
               user = "vnstatd";
               group = "vnstatd";
             }
-          ]
-          ++ lib.optionals (config.services.userborn.enable) [
-            "/var/lib/userborn"
           ]
           ++ lib.optionals (config.security.acme.certs != { }) [
             "/var/lib/acme"

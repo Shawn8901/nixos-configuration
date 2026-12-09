@@ -68,7 +68,6 @@ lib.mkMerge [
       ];
     };
     services = {
-      userborn.passwordFilesLocation = lib.mkIf (config.services.userborn.enable) "/var/lib/userborn";
       openssh = {
         enable = true;
         settings = {
