@@ -63,18 +63,19 @@ in
     };
   };
 
-  networking.hosts = {
-    "127.0.0.1" = lib.attrNames config.services.nginx.virtualHosts;
-    "::1" = lib.attrNames config.services.nginx.virtualHosts;
+  networking = {
+    hosts = {
+      "127.0.0.1" = lib.attrNames config.services.nginx.virtualHosts;
+      "::1" = lib.attrNames config.services.nginx.virtualHosts;
+    };
+    search = [ "fritz.box" ];
   };
-
   systemd = {
     network = {
       enable = true;
       networks."20-wired" = {
         matchConfig.Name = "eno1";
         networkConfig.DHCP = "yes";
-        networkConfig.Domains = "fritz.box ~box ~.";
       };
       wait-online.ignoredInterfaces = [ "enp4s0" ];
     };
