@@ -95,6 +95,14 @@ in
     system-features = [ "gccarch-x86-64-v3" ];
   };
   services = {
+    knot-resolver.settings.forward = [
+      {
+        subtree = "fritz.box";
+        servers = [ "192.168.11.1" ];
+        options.dnssec = false;
+      }
+    ];
+
     immich = {
       enable = true;
       database.enable = true;
