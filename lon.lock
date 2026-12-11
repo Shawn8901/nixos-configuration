@@ -7,9 +7,9 @@
       "owner": "asus-linux-drivers",
       "repo": "asus-numberpad-driver",
       "branch": "master",
-      "revision": "a823556fa5cf39d0591c6e74e0d2e6e7e8b443cd",
-      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/a823556fa5cf39d0591c6e74e0d2e6e7e8b443cd.tar.gz",
-      "hash": "sha256-K0nigjzwu6Iqs6jVD8OD0VM+evmu//Eb0U8bTvN0hPE="
+      "revision": "8f0e328d523f30c7d3bbc92be0dbbcd522002462",
+      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/8f0e328d523f30c7d3bbc92be0dbbcd522002462.tar.gz",
+      "hash": "sha256-6ZyWE6a+8kdBEL2oJRJsl93fI9ftQrvc+PzOJLCAdK8="
     },
     "disko": {
       "type": "GitHub",
@@ -17,9 +17,9 @@
       "owner": "nix-community",
       "repo": "disko",
       "branch": "master",
-      "revision": "4c5311618475463ea759d4a6f8db95e135e665e4",
-      "url": "https://github.com/nix-community/disko/archive/4c5311618475463ea759d4a6f8db95e135e665e4.tar.gz",
-      "hash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8="
+      "revision": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+      "url": "https://github.com/nix-community/disko/archive/e1bafa5eb173b5449fd61e5cb39ec175418fb15e.tar.gz",
+      "hash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs="
     },
     "home-manager": {
       "type": "GitHub",
@@ -52,10 +52,10 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "1078dce9f0397341d558818aad5a4c931ce4ce93",
+      "revision": "f028aeaeaf6772febd56bd94579021c5f05aff85",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-1iytXllryyyrfn45WwFtAlEznsbh6Qx53br0viSC2H8=",
-      "lastModified": 1796788972,
+      "hash": "sha256-w1g/M0gUSm2nHX/qw7r1YpD3B1zLLyMPtPOgoaQ4b24=",
+      "lastModified": 1796875381,
       "submodules": false
     },
     "snm": {
