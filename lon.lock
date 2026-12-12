@@ -35,8 +35,8 @@
       "type": "Tarball",
       "fetchType": "tarball",
       "origin": "https://channel.hydra.pointjig.de/nixos-unstable-custom/nixexprs.tar.zst",
-      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1139493.687cb1cc4806.tar.zst?narHash=sha256-MgGJoOxJfiGQotcmjUsEX+2Iy0HOFjwJY+4WjobmJrk=&lastModified=1797022848",
-      "hash": "sha256-MgGJoOxJfiGQotcmjUsEX+2Iy0HOFjwJY+4WjobmJrk="
+      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1139493.02797a2c4d29.tar.zst?narHash=sha256-BMOGYd6uUkhv+dxmz8L/qfjSp5BhAOyRZJwfQZcy1/A=&lastModified=1797105871",
+      "hash": "sha256-BMOGYd6uUkhv+dxmz8L/qfjSp5BhAOyRZJwfQZcy1/A="
     },
     "preservation": {
       "type": "GitHub",
@@ -52,10 +52,10 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "af09d3713783c244a094baf73a998729b3f03af4",
+      "revision": "4911fd31906922b121719f80f431af3af389301e",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-d7aquyojEJFEDX1B0PjwbhZlKmJeKLWUIorGU0WNCR0=",
-      "lastModified": 1796961785,
+      "hash": "sha256-uq6QyWz58n+g/oPixt4N1aiFNk/UAx04kTpjQsTTDjA=",
+      "lastModified": 1797048159,
       "submodules": false
     },
     "snm": {
