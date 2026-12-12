@@ -15,7 +15,7 @@
     extraModulePackages = with config.boot.kernelPackages; [ it87 ];
     extraModprobeConfig = ''
       options zfs zfs_arc_max=2147483648
-      options it87 ignore_resource_conflict=1 force_id=0x862
+      options it87 ignore_resource_conflict=1 force_id=0x8688
     '';
     supportedFilesystems = [
       "zfs"
@@ -42,6 +42,10 @@
         };
       };
     };
+    kernelModules = [
+      "jc42"
+      "it87"
+    ];
   };
   hardware.facter.reportPath = ./facter.json;
   fileSystems."/var/log".neededForBoot = true;
