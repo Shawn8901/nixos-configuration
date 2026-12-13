@@ -62,10 +62,10 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "main",
-      "revision": "70afc8b5550692d1f6a6a9486fb9b729afc7134c",
+      "revision": "1cf224c55844c8a5cdc9cc2c8771a69b7539c733",
       "url": "https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git",
-      "hash": "sha256-a5H3wTI30KB2rQYln7TZCPWnZExuEWrzZ3baoytIfZU=",
-      "lastModified": 1797001135,
+      "hash": "sha256-KSB6NPIopdWml2DrW2Ar+oC1DQJZuwMFsUIoqyvG1/Y=",
+      "lastModified": 1797123483,
       "submodules": false
     },
     "sops-nix": {
