@@ -105,10 +105,6 @@
         };
       }
       (lib.optionalAttrs (options ? home-manager) {
-        nixpkgs.config.allowUnfreePackages = [
-          "discord"
-          "discord-unwrapped"
-        ];
         home-manager.sharedModules = [
           ({ pkgs, ... }: {
             services.nextcloud-client = {
@@ -120,8 +116,11 @@
               haruna
               libreoffice-qt
               cifs-utils
-              discord
             ];
+            programs.vesktop = {
+              enable = true;
+              vencord.useSystem = true;
+            };
           })
         ];
       })
