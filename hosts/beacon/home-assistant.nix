@@ -82,6 +82,7 @@ in
       customComponents = with pkgs.home-assistant-custom-components; [
         better_thermostat
         dwd
+        spook
 
         (pkgs.buildHomeAssistantComponent {
           owner = "Sdahl1234";
