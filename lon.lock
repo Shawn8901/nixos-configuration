@@ -27,16 +27,16 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "master",
-      "revision": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
-      "url": "https://github.com/nix-community/home-manager/archive/e2161c597c8ffcb518c28dd47bbd16db28a7cc9c.tar.gz",
-      "hash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU="
+      "revision": "14c7e02fed7854dc7b5deb2c146e0baa529cbc77",
+      "url": "https://github.com/nix-community/home-manager/archive/14c7e02fed7854dc7b5deb2c146e0baa529cbc77.tar.gz",
+      "hash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA="
     },
     "nixpkgs": {
       "type": "Tarball",
       "fetchType": "tarball",
       "origin": "https://channel.hydra.pointjig.de/nixos-unstable-custom/nixexprs.tar.zst",
-      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1139494.8a5f18cd4bbe.tar.zst?narHash=sha256-MIrOQzOMs72wzG86aXRkRz6uYuQtS+mx7VU0uImHrxc=&lastModified=1797193140",
-      "hash": "sha256-MIrOQzOMs72wzG86aXRkRz6uYuQtS+mx7VU0uImHrxc="
+      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1142259.d431c7646b1c.tar.zst?narHash=sha256-aWspe5hyYhoCSQSmEl9dsByIITPwjpMgwfVX/KVcVSE=&lastModified=1797384248",
+      "hash": "sha256-aWspe5hyYhoCSQSmEl9dsByIITPwjpMgwfVX/KVcVSE="
     },
     "preservation": {
       "type": "GitHub",
@@ -52,20 +52,20 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "d8d1ec35a248d1a213f286975672f309ae0fa462",
+      "revision": "c511df3cc6a723855fac753ef5e6f2a343fcef44",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-TCsZly45EkQwpUHXwaXAt+CZhaoDAtOJtLdbufgAy1Q=",
-      "lastModified": 1797319917,
+      "hash": "sha256-xtz9x3mjywhcX4xrBFyJ1epCOvvdkfM1u6Olt0640WY=",
+      "lastModified": 1797393774,
       "submodules": false
     },
     "snm": {
       "type": "Git",
       "fetchType": "git",
       "branch": "main",
-      "revision": "fc6c017b2120930faa2c67bd4d939bd782b86108",
+      "revision": "8c298cd0d6885afa04864415143ffd421d069e07",
       "url": "https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git",
-      "hash": "sha256-Ho3xzHNw48/2nd3txKRwiiUuiF9e+EMLT+QGklCk6hk=",
-      "lastModified": 1797295234,
+      "hash": "sha256-xglR47pRp9R/ormRR/oD46R1bPB1539GIGq5S1B/ny8=",
+      "lastModified": 1797329387,
       "submodules": false
     },
     "sops-nix": {
