@@ -7,9 +7,9 @@
       "owner": "asus-linux-drivers",
       "repo": "asus-numberpad-driver",
       "branch": "master",
-      "revision": "f7be30f52e17447edcff379839a53031b8a0010f",
-      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/f7be30f52e17447edcff379839a53031b8a0010f.tar.gz",
-      "hash": "sha256-ZKdE/lmlAwCXyyJg9nQ6DkejMqa/eb4KoYYCq/B7zeE="
+      "revision": "1de2a6e4a2a4902284062da5405ae1037ab49f2c",
+      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/1de2a6e4a2a4902284062da5405ae1037ab49f2c.tar.gz",
+      "hash": "sha256-XsCnY0mzkIdc0P2Mdhw9f7SG3EEJsHiiRSDagy+harM="
     },
     "disko": {
       "type": "GitHub",
@@ -27,9 +27,9 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "master",
-      "revision": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
-      "url": "https://github.com/nix-community/home-manager/archive/6249d08823f93dc35cb6fdfaeab58acce9de216a.tar.gz",
-      "hash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I="
+      "revision": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
+      "url": "https://github.com/nix-community/home-manager/archive/3c830b3ed879d0919da958ec9f3e30ab54e736bc.tar.gz",
+      "hash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U="
     },
     "nixpkgs": {
       "type": "Tarball",
@@ -52,20 +52,20 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "d44763c9a8793ee456b192d6de6714f842cef4e0",
+      "revision": "b3a48abcd61ca9689b2244c589015cf301c2d5d0",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-UdUCS81zXuOWlCGIFiY/nENkQIRmT4/r8tNhxu2Fg08=",
-      "lastModified": 1797652942,
+      "hash": "sha256-QwazafgYx7lbhNtMmQ8E4KlnTMiY3/GpHqTXFRnU/WI=",
+      "lastModified": 1797739376,
       "submodules": false
     },
     "snm": {
       "type": "Git",
       "fetchType": "git",
       "branch": "main",
-      "revision": "8c298cd0d6885afa04864415143ffd421d069e07",
+      "revision": "770994b3ff181488c9c5ce5693f584c311531eef",
       "url": "https://gitlab.com/simple-nixos-mailserver/nixos-mailserver.git",
-      "hash": "sha256-xglR47pRp9R/ormRR/oD46R1bPB1539GIGq5S1B/ny8=",
-      "lastModified": 1797329387,
+      "hash": "sha256-vx6h6AL+yeLF5yiF4DpkLCwEpoArmwFRwgGqGh6bOv0=",
+      "lastModified": 1797770596,
       "submodules": false
     },
     "sops-nix": {
@@ -74,9 +74,9 @@
       "owner": "mic92",
       "repo": "sops-nix",
       "branch": "master",
-      "revision": "c60841d57ffe90c58b845298e873b63cca15afdd",
-      "url": "https://github.com/mic92/sops-nix/archive/c60841d57ffe90c58b845298e873b63cca15afdd.tar.gz",
-      "hash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc="
+      "revision": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+      "url": "https://github.com/mic92/sops-nix/archive/031cadb3ecf121a36c6808fd920bc7475e4215e7.tar.gz",
+      "hash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw="
     },
     "valheim-nix": {
       "type": "GitHub",
