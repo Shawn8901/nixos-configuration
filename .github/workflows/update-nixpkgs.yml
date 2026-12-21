@@ -39,8 +39,8 @@ jobs:
       - name: Set up git
         shell: bash
         run: |
-          git config user.email git@pointjig.de
-          git config user.name "Git Bot"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
         working-directory: "nixpkgs"
 
       - name: Sync Unstable
