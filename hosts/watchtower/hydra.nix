@@ -8,6 +8,7 @@ let
   hostName = "hydra.pointjig.de";
   mailAdress = "hydra@pointjig.de";
   writeTokenIncludeFile = config.sops.templates."hydra-write-token.conf".path;
+  githubWebtokenIncludeFile = config.sops.templates."hydra-github-webhook.conf".path;
   writeTokenFile = config.sops.secrets.hydra-github-auth.path;
 in
 {
@@ -21,6 +22,7 @@ in
         mode = "0440";
         group = "hydra";
       };
+      hydra-github-webhook = { };
       pointalpha-queue-runner-token.owner = "hydra-queue-runner";
       tank-queue-runner-token.owner = "hydra-queue-runner";
       cachix-token = {
@@ -29,15 +31,26 @@ in
         mode = "0660";
       };
     };
-    templates."hydra-write-token.conf" = {
-      content = ''
-        <github_authorization>
-          shawn8901 = Bearer ${config.sops.placeholder.hydra-github-auth}
-        </github_authorization>
-      '';
-      owner = "hydra-queue-runner";
-      group = "hydra";
-      mode = "0660";
+    templates = {
+      "hydra-write-token.conf" = {
+        content = ''
+          <github_authorization>
+            shawn8901 = Bearer ${config.sops.placeholder.hydra-github-auth}
+          </github_authorization>
+        '';
+        owner = "hydra-queue-runner";
+        group = "hydra";
+        mode = "0660";
+      };
+      "hydra-github-webhook.conf" = {
+        group = "hydra";
+        mode = "0440";
+        content = ''
+          <github>
+            secret = ${config.sops.placeholder.hydra-github-webhook}
+          </github>
+        '';
+      };
     };
   };
 
@@ -246,6 +259,9 @@ in
             useShortContext = true
             excludeBuildFromContext = true
           </githubstatus>
+          <webhooks>
+            Include ${githubWebtokenIncludeFile}
+          </webhooks>
           Include ${writeTokenIncludeFile}
         '';
       };
