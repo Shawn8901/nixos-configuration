@@ -229,3 +229,807 @@ groups:
             service: pointjig
             severity: critical
           isPaused: false
+    - orgId: 1
+      name: beacon
+      folder: infrastructure
+      interval: 1m
+      rules:
+        - uid: r645225b99f458
+          title: 'beacon: Host down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'up{instance="beacon", job="node"}'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: 6d21277ca31c3ee5
+          panelId: 106
+          noDataState: Alerting
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: 6d21277ca31c3ee5
+            __panelId__: "106"
+            description: 'No data from beacon''s node exporter for 5m, or up=0. Host or vmagent is down — check the VM and the Uptime panel.'
+            summary: 'beacon: host down / unreachable'
+          labels:
+            service: beacon
+            severity: critical
+          isPaused: false
+        - uid: rb2519dae479fb
+          title: 'beacon: Backup stale'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'increase(zrepl_zfs_snapshot_duration_count{instance="beacon"}[24h])'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: 6d21277ca31c3ee5
+          panelId: 508
+          noDataState: Alerting
+          execErrState: Error
+          for: 30m
+          annotations:
+            __dashboardUid__: 6d21277ca31c3ee5
+            __panelId__: "508"
+            description: 'Backups have silently stopped for {{ $labels.filesystem }}. Check `systemctl status zrepl` and the zrepl logs panel.'
+            summary: 'beacon: no zrepl snapshot for {{ $labels.filesystem }} in 24h'
+          labels:
+            service: beacon
+            severity: critical
+          isPaused: false
+        - uid: r0156cc89fba48
+          title: 'beacon: ZFS pool unhealthy'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'zfs_pool_health{instance="beacon", pool="rpool"} != 0 or zfs_pool_readonly{instance="beacon", pool="rpool"} == 1'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: 6d21277ca31c3ee5
+          panelId: 507
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: 6d21277ca31c3ee5
+            __panelId__: "507"
+            description: 'Pool health or read-only flag changed. Run `zpool status rpool` immediately — this is data-loss territory.'
+            summary: 'beacon: ZFS pool {{ $labels.pool }} is not ONLINE or is read-only'
+          labels:
+            service: beacon
+            severity: critical
+          isPaused: false
+        - uid: r89382f80aa21a
+          title: 'beacon: Critical service down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'node_systemd_unit_state{instance="beacon", state="active", name=~"home-assistant.service|postgresql.service|nginx.service|zrepl.service|fail2ban.service|vmagent.service|vlagent.service|matterjs-server.service|otbr-agent.service|otbr-web.service|smartd.service|sshd.service"}'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: 6d21277ca31c3ee5
+          panelId: 102
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: 6d21277ca31c3ee5
+            __panelId__: "102"
+            description: 'Systemd unit {{ $labels.name }} has not been active for 5m. Check `systemctl status {{ $labels.name }}`.'
+            summary: 'beacon: {{ $labels.name }} is not active'
+          labels:
+            service: beacon
+            severity: critical
+          isPaused: false
+    - orgId: 1
+      name: shelter
+      folder: infrastructure
+      interval: 1m
+      rules:
+        - uid: rab7f35f4cf913
+          title: 'shelter: Host down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'up{instance="shelter", job="node"}'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: 5efa893172b08878
+          panelId: 106
+          noDataState: Alerting
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: 5efa893172b08878
+            __panelId__: "106"
+            description: 'No data from shelter''s node exporter for 5m, or up=0. Host or vmagent is down — check the VM and the Uptime panel.'
+            summary: 'shelter: host down / unreachable'
+          labels:
+            service: shelter
+            severity: critical
+          isPaused: false
+        - uid: r44a4983a86637
+          title: 'shelter: Backup stale'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'increase(zrepl_zfs_list_filesystem_versions_duration_count{instance="shelter"}[24h])'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: 5efa893172b08878
+          panelId: 508
+          noDataState: Alerting
+          execErrState: Error
+          for: 30m
+          annotations:
+            __dashboardUid__: 5efa893172b08878
+            __panelId__: "508"
+            description: 'No zrepl receive update for {{ $labels.filesystem }} in 24h. Check `systemctl status zrepl` and the zrepl logs panel.'
+            summary: 'shelter: no zrepl receive for {{ $labels.filesystem }} in 24h'
+          labels:
+            service: shelter
+            severity: critical
+          isPaused: false
+        - uid: r364e4acc53f1d
+          title: 'shelter: ZFS pool unhealthy'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'zfs_pool_health{instance="shelter", pool="zbackup"} != 0 or zfs_pool_readonly{instance="shelter", pool="zbackup"} == 1'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: 5efa893172b08878
+          panelId: 507
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: 5efa893172b08878
+            __panelId__: "507"
+            description: 'Pool health or read-only flag changed. Run `zpool status zbackup` immediately — this is data-loss territory.'
+            summary: 'shelter: ZFS pool {{ $labels.pool }} is not ONLINE or is read-only'
+          labels:
+            service: shelter
+            severity: critical
+          isPaused: false
+        - uid: r3fdca29ebcc88
+          title: 'shelter: Critical service down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'node_systemd_unit_state{instance="shelter", state="active", name=~"zrepl.service|fail2ban.service|vmagent.service|vlagent.service|sshd.service"}'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: 5efa893172b08878
+          panelId: 102
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: 5efa893172b08878
+            __panelId__: "102"
+            description: 'Systemd unit {{ $labels.name }} has not been active for 5m. Check `systemctl status {{ $labels.name }}`.'
+            summary: 'shelter: {{ $labels.name }} is not active'
+          labels:
+            service: shelter
+            severity: critical
+          isPaused: false
+    - orgId: 1
+      name: watchtower
+      folder: infrastructure
+      interval: 1m
+      rules:
+        - uid: r069b38a647733
+          title: 'watchtower: Host down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'up{instance="watchtower", job="node"}'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: cf879f1ee4f26f22
+          panelId: 106
+          noDataState: Alerting
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: cf879f1ee4f26f22
+            __panelId__: "106"
+            description: 'No data from watchtower''s node exporter for 5m, or up=0. Host or vmagent is down — check the VM and the Uptime panel.'
+            summary: 'watchtower: host down / unreachable'
+          labels:
+            service: watchtower
+            severity: critical
+          isPaused: false
+        - uid: rc8c5d031a5965
+          title: 'watchtower: Critical service down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'node_systemd_unit_state{instance="watchtower", state="active", name=~"postgresql.service|nginx.service|fail2ban.service|vmagent.service|vlagent.service|grafana.service|hydra-server.service|hydra-queue-runner.service|hydra-evaluator.service|hydra-notify.service|hydra-builder.service|hydra-ws.service|nix-daemon.service|atticd.service|victoriametrics.service|victorialogs.service|sshd.service"}'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: lt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: cf879f1ee4f26f22
+          panelId: 102
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: cf879f1ee4f26f22
+            __panelId__: "102"
+            description: 'Systemd unit {{ $labels.name }} has not been active for 5m. Check `systemctl status {{ $labels.name }}`.'
+            summary: 'watchtower: {{ $labels.name }} is not active'
+          labels:
+            service: watchtower
+            severity: critical
+          isPaused: false
+    - orgId: 1
+      name: tank
+      folder: infrastructure
+      interval: 1m
+      rules:
+        - uid: raa703899f0590
+          title: 'tank: Host down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: '(1 - ((up{instance="tank", job="node"} == bool 1) or on() vector(0))) * scalar(hour(time() + timezone_offset("Europe/Berlin")) >= bool 20)'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: dae5458ffafc859f
+          panelId: 106
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: dae5458ffafc859f
+            __panelId__: "106"
+            description: 'No data from tank''s node exporter for 5m, or up=0, while tank is expected awake (20:00-00:00 Europe/Berlin). Tank is intentionally offline 00:00-20:00; this rule ignores that window. Check the VM and the Uptime panel.'
+            summary: 'tank: host down / unreachable during awake window'
+          labels:
+            service: tank
+            severity: critical
+          isPaused: false
+        - uid: r00982320d9da4
+          title: 'tank: Backup stale'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: '(increase(zrepl_zfs_snapshot_duration_count{instance="tank"}[24h]) < bool 1) * scalar(hour(time() + timezone_offset("Europe/Berlin")) >= bool 21)'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: dae5458ffafc859f
+          panelId: 508
+          noDataState: OK
+          execErrState: Error
+          for: 30m
+          annotations:
+            __dashboardUid__: dae5458ffafc859f
+            __panelId__: "508"
+            description: 'No zrepl snapshot for {{ $labels.filesystem }} in 24h while tank is expected awake. Tank sleeps 00:00-20:00 Europe/Berlin; this rule only checks 21:00-00:00 and ignores the first wake hour. Check `systemctl status zrepl` and the zrepl logs panel.'
+            summary: 'tank: no zrepl snapshot for {{ $labels.filesystem }} in 24h'
+          labels:
+            service: tank
+            severity: critical
+          isPaused: false
+        - uid: r1022899c8c4aa
+          title: 'tank: ZFS pool unhealthy'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: 'zfs_pool_health{instance="tank", pool=~"rpool|ztank"} != 0 or zfs_pool_readonly{instance="tank", pool=~"rpool|ztank"} == 1'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: dae5458ffafc859f
+          panelId: 507
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: dae5458ffafc859f
+            __panelId__: "507"
+            description: 'Pool health or read-only flag changed on rpool or ztank. Run `zpool status rpool ztank` immediately — this is data-loss territory.'
+            summary: 'tank: ZFS pool {{ $labels.pool }} is not ONLINE or is read-only'
+          labels:
+            service: tank
+            severity: critical
+          isPaused: false
+        - uid: rc36e9f91411bc
+          title: 'tank: Critical service down'
+          condition: B
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: PBBE77577ACA22FC5
+              model:
+                editorMode: code
+                expr: '(node_systemd_unit_state{instance="tank", state="active", name=~"postgresql.service|nginx.service|zrepl.service|fail2ban.service|vmagent.service|vlagent.service|nextcloud-notify_push.service|phpfpm-nextcloud.service|redis-nextcloud.service|immich-server.service|immich-machine-learning.service|redis-immich.service|rspamd.service|dovecot.service|postfix.service|knot-resolver.service|samba-smbd.service|smartd.service|sshd.service|imaginary.service|hydra-builder.service|sched-shutdown.timer|rtcwakeup.timer"} < bool 1) * scalar(hour(time() + timezone_offset("Europe/Berlin")) >= bool 20)'
+                instant: true
+                intervalMs: 1000
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: B
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - A
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                hide: false
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: B
+                type: classic_conditions
+          dashboardUid: dae5458ffafc859f
+          panelId: 102
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            __dashboardUid__: dae5458ffafc859f
+            __panelId__: "102"
+            description: 'Systemd unit {{ $labels.name }} has not been active for 5m during tank''s awake window (20:00-00:00 Europe/Berlin). Check `systemctl status {{ $labels.name }}`.'
+            summary: 'tank: {{ $labels.name }} is not active'
+          labels:
+            service: tank
+            severity: critical
+          isPaused: false
