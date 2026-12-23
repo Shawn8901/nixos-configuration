@@ -124,6 +124,7 @@
                 withOpenASAR = true;
                 withVencord = true;
               })
+              signal-desktop
             ];
           })
         ];
