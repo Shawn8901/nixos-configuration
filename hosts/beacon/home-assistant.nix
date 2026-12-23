@@ -98,15 +98,11 @@ in
         })
       ];
     };
-    matterjs-server = {
-      enable = true;
-      extraArgs = [ "--log-level=notice" ];
-    };
+    matterjs-server.enable = true;
     openthread-border-router = {
       enable = true;
       openFirewall = true;
       backboneInterfaces = [ "enp0s31f6" ];
-      logLevel = "notice";
       radio = {
         device = "/dev/serial/by-id/usb-Nabu_Casa_ZBT-2_441BF685FD94-if00";
         baudRate = 460800;
