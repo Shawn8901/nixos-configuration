@@ -38,7 +38,7 @@ in
         enable = true;
         virtualHosts.${cfg.fqdn}.enableACME = true;
       };
-      knot-resolver.enable = true;
+      unbound.enable = true;
       resolved.enable = false;
     };
     mailserver = {

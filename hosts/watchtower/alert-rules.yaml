@@ -184,7 +184,7 @@ groups:
               datasourceUid: PBBE77577ACA22FC5
               model:
                 editorMode: code
-                expr: node_systemd_unit_state{instance="pointjig", state="active", name=~"vaultwarden.service|postgresql.service|nginx.service|zrepl.service|dovecot.service|postfix.service|knot-resolver.service"}
+                expr: node_systemd_unit_state{instance="pointjig", state="active", name=~"vaultwarden.service|postgresql.service|nginx.service|zrepl.service|dovecot.service|postfix.service|unbound.service"}
                 instant: true
                 intervalMs: 1000
                 maxDataPoints: 43200
@@ -988,7 +988,7 @@ groups:
               datasourceUid: PBBE77577ACA22FC5
               model:
                 editorMode: code
-                expr: '(node_systemd_unit_state{instance="tank", state="active", name=~"postgresql.service|nginx.service|zrepl.service|fail2ban.service|vmagent.service|vlagent.service|nextcloud-notify_push.service|phpfpm-nextcloud.service|redis-nextcloud.service|immich-server.service|immich-machine-learning.service|redis-immich.service|rspamd.service|dovecot.service|postfix.service|knot-resolver.service|samba-smbd.service|smartd.service|sshd.service|imaginary.service|hydra-builder.service|sched-shutdown.timer|rtcwakeup.timer"} < bool 1) * scalar(hour(time() + timezone_offset("Europe/Berlin")) >= bool 20)'
+                expr: '(node_systemd_unit_state{instance="tank", state="active", name=~"postgresql.service|nginx.service|zrepl.service|fail2ban.service|vmagent.service|vlagent.service|nextcloud-notify_push.service|phpfpm-nextcloud.service|redis-nextcloud.service|immich-server.service|immich-machine-learning.service|redis-immich.service|rspamd.service|dovecot.service|postfix.service|unbound.service|samba-smbd.service|smartd.service|sshd.service|imaginary.service|hydra-builder.service|sched-shutdown.timer|rtcwakeup.timer"} < bool 1) * scalar(hour(time() + timezone_offset("Europe/Berlin")) >= bool 20)'
                 instant: true
                 intervalMs: 1000
                 maxDataPoints: 43200

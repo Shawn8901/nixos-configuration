@@ -96,13 +96,23 @@ in
     system-features = [ "gccarch-x86-64-v3" ];
   };
   services = {
-    knot-resolver.settings.forward = [
-      {
-        subtree = "fritz.box";
-        servers = [ "192.168.11.1" ];
-        options.dnssec = false;
-      }
-    ];
+    unbound.settings = {
+      server = {
+        domain-insecure = [ "fritz.box." ];
+        private-domain = [ "fritz.box." ];
+        local-zone = [ "\"11.168.192.in-addr.arpa.\" nodefault" ];
+      };
+      forward-zone = [
+        {
+          name = "fritz.box.";
+          forward-addr = [ "192.168.11.1" ];
+        }
+        {
+          name = "11.168.192.in-addr.arpa.";
+          forward-addr = [ "192.168.11.1" ];
+        }
+      ];
+    };
 
     immich = {
       enable = true;

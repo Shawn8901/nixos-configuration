@@ -280,7 +280,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "PBBE77577ACA22FC5"
           },
-          "expr": "sum(node_systemd_unit_state{instance=\"tank\", state=\"active\", name=~\"postgresql.service|nginx.service|zrepl.service|fail2ban.service|vmagent.service|vlagent.service|nextcloud-notify_push.service|phpfpm-nextcloud.service|redis-nextcloud.service|immich-server.service|immich-machine-learning.service|redis-immich.service|rspamd.service|dovecot.service|postfix.service|knot-resolver.service|samba-smbd.service|smartd.service|sshd.service|imaginary.service|hydra-builder.service|sched-shutdown.timer|rtcwakeup.timer\"})",
+          "expr": "sum(node_systemd_unit_state{instance=\"tank\", state=\"active\", name=~\"postgresql.service|nginx.service|zrepl.service|fail2ban.service|vmagent.service|vlagent.service|nextcloud-notify_push.service|phpfpm-nextcloud.service|redis-nextcloud.service|immich-server.service|immich-machine-learning.service|redis-immich.service|rspamd.service|dovecot.service|postfix.service|unbound.service|samba-smbd.service|smartd.service|sshd.service|imaginary.service|hydra-builder.service|sched-shutdown.timer|rtcwakeup.timer\"})",
           "refId": "A"
         }
       ],
@@ -4322,11 +4322,11 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "PBBE77577ACA22FC5"
           },
-          "expr": "node_systemd_unit_state{instance=\"tank\", name=\"knot-resolver.service\", state=\"active\"}",
+          "expr": "node_systemd_unit_state{instance=\"tank\", name=\"unbound.service\", state=\"active\"}",
           "refId": "A"
         }
       ],
-      "title": "knot-resolver",
+      "title": "unbound",
       "type": "stat"
     },
     {
@@ -4961,7 +4961,7 @@
             "uid": "PD775F2863313E6C7"
           },
           "editorMode": "code",
-          "expr": "{_HOSTNAME=\"tank\", _SYSTEMD_UNIT=~\"dovecot.*|postfix.*|rspamd.*|knot-resolver.*\"} | sort by (_time) desc limit 200",
+          "expr": "{_HOSTNAME=\"tank\", _SYSTEMD_UNIT=~\"dovecot.*|postfix.*|rspamd.*|unbound.*\"} | sort by (_time) desc limit 200",
           "queryType": "instant",
           "refId": "A"
         }

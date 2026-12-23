@@ -160,7 +160,7 @@
             "type": "victoriametrics-metrics-datasource",
             "uid": "PBBE77577ACA22FC5"
           },
-          "expr": "sum(node_systemd_unit_state{instance=\"pointjig\", state=\"active\", name=~\"valheim.service|vaultwarden.service|postgresql.service|nginx.service|dovecot.service|postfix.service|rspamd.service|fail2ban.service|vmagent.service|vlagent.service|zrepl.service|knot-resolver.service\"})",
+          "expr": "sum(node_systemd_unit_state{instance=\"pointjig\", state=\"active\", name=~\"valheim.service|vaultwarden.service|postgresql.service|nginx.service|dovecot.service|postfix.service|rspamd.service|fail2ban.service|vmagent.service|vlagent.service|zrepl.service|unbound.service\"})",
           "refId": "A"
         }
       ],
