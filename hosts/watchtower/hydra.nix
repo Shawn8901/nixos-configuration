@@ -112,7 +112,10 @@ in
         kTLS = true;
         root = "/var/lib/channels";
         locations = {
-          "/nixos-unstable-custom/nixexprs.tar.zst".extraConfig = ''
+          "/".extraConfig = ''
+            return 404;
+          '';
+          "= /nixos-unstable-custom/nixexprs.tar.zst".extraConfig = ''
             include /var/lib/channels/nixos-unstable-custom/current_header.conf;
             add_header Cache-Control "public, max-age=60";
           '';
