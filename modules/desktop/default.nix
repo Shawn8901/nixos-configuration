@@ -120,7 +120,10 @@
               haruna
               libreoffice-qt
               cifs-utils
-              discord
+              (discord.override {
+                withOpenASAR = true;
+                withVencord = true;
+              })
             ];
           })
         ];
