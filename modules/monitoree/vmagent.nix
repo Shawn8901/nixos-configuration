@@ -69,7 +69,7 @@
           listenAddress = "127.0.0.1";
           settings.process_names = [
             {
-              name = "{{.Matches.Wrapped}} {{ .Matches.Args }}";
+              name = "{{.Matches.Wrapped}}";
               cmdline = [ "^/nix/store[^ ]*/(?P<Wrapped>[^ /]*)" ];
             }
           ];
