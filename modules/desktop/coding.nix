@@ -73,6 +73,7 @@
               nix-tree
               nixpkgs-review
               lon
+              ripgrep
             ];
 
             programs = {
