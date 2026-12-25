@@ -292,6 +292,8 @@ in
     settings = {
       keep-outputs = true;
       keep-derivations = true;
+      cores = 2;
+      max-jobs = 1;
     };
     extraOptions =
       let
