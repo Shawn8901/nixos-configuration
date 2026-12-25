@@ -14,7 +14,6 @@ in
   };
 
   home-manager.users.shawn = {
-
     home.packages = with pkgs; [
       graphify
     ];
@@ -22,20 +21,21 @@ in
       enable = true;
       servers = {
         grafana = {
-          command = (lib.getExe pkgs.mcp-grafana);
+          command = lib.getExe pkgs.mcp-grafana;
           env = {
             GRAFANA_URL = "https://grafana.pointjig.de";
             GRAFANA_SERVICE_ACCOUNT_TOKEN.file = config.sops.secrets.grafana-service-account-token.path;
           };
         };
-        context7.command = (lib.getExe pkgs.context7-mcp);
-        home-assistant = {
-          command = (lib.getExe pkgs.ha-mcp);
-          env = {
-            HOMEASSISTANT_URL = "https://ha.pointjig.de:8443";
-            HOMEASSISTANT_TOKEN.file = config.sops.secrets.hass-token.path;
-          };
-        };
+        context7.command = lib.getExe pkgs.context7-mcp;
+        # home-assistant = {
+        #   disabled = true;
+        #   command = lib.getExe pkgs.ha-mcp;
+        #   env = {
+        #     HOMEASSISTANT_URL = "https://ha.pointjig.de:8443";
+        #     HOMEASSISTANT_TOKEN.file = config.sops.secrets.hass-token.path;
+        #   };
+        # };
       };
     };
 
