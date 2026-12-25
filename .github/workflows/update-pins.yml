@@ -32,6 +32,7 @@ jobs:
         shell: bash
         run: |
           has_pr_open=$(gh pr list --label lon --json number)
+          echo $has_pr_open
           if [ $has_pr_open != "[]" ]
           then
             echo "There is already a update PR, dont create a new one."
@@ -57,6 +58,7 @@ jobs:
           nix-shell --run "lon update --commit || true"
 
           has_updates=$(git rev-list --count origin/main..HEAD)
+          echo $has_updates
           if [ $has_updates -eq 0 ]
           then
             echo "no changes"
