@@ -56,6 +56,7 @@
   nix.settings = {
     keep-outputs = true;
     keep-derivations = true;
+    max-jobs = 2;
     cores = 8;
     auto-allocate-uids = true;
     use-cgroups = true;
