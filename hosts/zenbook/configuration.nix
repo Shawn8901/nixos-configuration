@@ -103,7 +103,7 @@
     asus-numberpad-driver = {
       enable = true;
       layout = "up5401ea";
-      package = pkgs.callPackage "${sources.asus-numberpad-driver}/nix" { };
+      package = pkgs.callPackage "${sources.asus-numberpad-driver}/nix" { waylandSupport = true; };
       defaultConfig = {
         main = {
           "activation_time" = "0.5";
