@@ -5,6 +5,9 @@ on:
     - cron: "0 1 * * 1"
   workflow_dispatch: {}
 
+permissions:
+  actions: write
+
 jobs:
   clean_old_logs:
     runs-on: ubuntu-latest
