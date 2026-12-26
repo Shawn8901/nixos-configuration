@@ -55,7 +55,7 @@ jobs:
             git switch -c $branchName
           fi
 
-          nix-shell --run "lon update --commit || true"
+          nix-shell -p lon --run "lon update --commit || true"
 
           has_updates=$(git rev-list --count origin/main..HEAD)
           echo $has_updates
