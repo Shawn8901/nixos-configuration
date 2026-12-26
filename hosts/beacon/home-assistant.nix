@@ -81,7 +81,7 @@ in
         better_thermostat
         dwd
         hochwasserportal
-        spook
+        # spook
 
         (pkgs.buildHomeAssistantComponent {
           owner = "Sdahl1234";
