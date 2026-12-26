@@ -82,6 +82,7 @@ in
       customComponents = with pkgs.home-assistant-custom-components; [
         better_thermostat
         dwd
+        hochwasserportal
         spook
 
         (pkgs.buildHomeAssistantComponent {
