@@ -33,7 +33,6 @@ in
         "otbr"
         "thread"
         "tplink_tapo"
-        "epson"
         "picnic"
         "fritzbox"
         "prometheus"
