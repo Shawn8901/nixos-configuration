@@ -72,7 +72,6 @@ in
         python3Packages: with python3Packages; [
           gtts
           pychromecast
-          pyipp
           psycopg2
         ];
       customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [
