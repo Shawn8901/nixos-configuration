@@ -5,6 +5,10 @@ on:
     - cron: "30 10 * * *"
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   update_pins:
     runs-on: ubuntu-latest
