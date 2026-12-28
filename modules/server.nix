@@ -8,12 +8,14 @@
   options.includes.server.enable = lib.mkEnableOption "Enable server configurations";
 
   config = lib.mkIf (config.includes.server.enable) {
-    environment = {
-      systemPackages = [
-        pkgs.gitMinimal
-        pkgs.btop
-      ];
-    };
+
+    sops.secrets.maxmind.sopsFile = ./secrets.yaml;
+
+    environment.systemPackages = [
+      pkgs.gitMinimal
+      pkgs.btop
+    ];
+
     networking = {
       firewall.logRefusedConnections = lib.mkDefault true;
       networkmanager.enable = false;
@@ -55,6 +57,27 @@
         enable = true;
         url = "https://github.com/shawn8901/nixos-configuration";
         dates = "04:00";
+      };
+      geoipupdate = {
+        enable = config.services.nginx.enable;
+        settings = {
+          AccountID = 1181822;
+          EditionIDs = [ "GeoLite2-Country" ];
+          LicenseKey = config.sops.secrets.maxmind.path;
+        };
+      };
+      nginx = {
+        additionalModules = with pkgs.nginxModules; [ geoip2 ];
+        appendHttpConfig = ''
+          geoip2 ${config.services.geoipupdate.settings.DatabaseDirectory}/GeoLite2-Country.mmdb {
+            auto_reload 120m;
+            $geoip2_country_code country iso_code;
+          }
+          map $geoip2_country_code $allowed_country {
+            default 0;
+            ${lib.concatStringsSep "\n  " (map (c: "${c} 1;") [ "DE" ])}
+          }
+        '';
       };
     };
   };

@@ -75,6 +75,11 @@
         forceSSL = true;
         http3 = true;
         kTLS = true;
+        extraConfig = ''
+          if ($allowed_country = 0) {
+            return 403;
+          }
+        '';
       };
     };
     prometheus.exporters.nextcloud = {

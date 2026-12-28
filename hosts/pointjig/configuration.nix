@@ -96,7 +96,6 @@
     };
     nginx = {
       package = pkgs.nginx;
-      additionalModules = with pkgs.nginxModules; [ geoip2 ];
       virtualHosts."pointjig.de" = {
         enableACME = true;
         forceSSL = true;

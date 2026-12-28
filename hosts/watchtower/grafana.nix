@@ -29,6 +29,11 @@
           proxyPass = "http://127.0.0.1:${toString config.services.grafana.settings.server.http_port}";
           proxyWebsockets = true;
           recommendedProxySettings = true;
+          extraConfig = ''
+            if ($allowed_country = 0) {
+              return 403;
+            }
+          '';
         };
       };
     };

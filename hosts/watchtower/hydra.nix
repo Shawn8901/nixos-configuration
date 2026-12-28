@@ -75,8 +75,12 @@ in
         locations."/" = {
           proxyPass = "http://${config.services.hydra.listenHost}:${toString config.services.hydra.port}";
           recommendedProxySettings = true;
+          extraConfig = ''
+            if ($allowed_country = 0) {
+              return 403;
+            }
+          '';
         };
-
       };
       "queue-runner.${hostName}" = {
         enableACME = true;

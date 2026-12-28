@@ -1,16 +1,12 @@
 { lib, config, ... }:
 let
   inherit (config.sops) secrets;
-  inherit (builtins) concatStringsSep;
   vaultwardenName = "vault.pointjig.de";
 in
 {
   sops = {
     defaultSopsFile = ./secrets.yaml;
-    secrets = {
-      vaultwarden = { };
-      maxmind = { };
-    };
+    secrets.vaultwarden = { };
   };
 
   systemd.services.vaultwarden = {
@@ -32,49 +28,24 @@ in
         }
       ];
     };
-    geoipupdate = {
-      enable = true;
-      settings = {
-        AccountID = 1181822;
-        EditionIDs = [ "GeoLite2-Country" ];
-        LicenseKey = secrets.maxmind.path;
+    nginx = {
+      enable = lib.mkDefault true;
+      virtualHosts."${vaultwardenName}" = {
+        serverName = vaultwardenName;
+        forceSSL = true;
+        enableACME = true;
+        http3 = true;
+        kTLS = true;
+        locations."/" = {
+          proxyPass = "http://localhost:${toString config.services.vaultwarden.config.ROCKET_PORT}";
+          extraConfig = ''
+            if ($allowed_country = 0) {
+              return 403;
+            }
+          '';
+        };
       };
     };
-    nginx =
-      let
-        forbidNotAllowedCountries = ''
-          if ($allowed_country = 0) {
-            return 403;
-          }
-        '';
-        allowedCountries = [ "DE" ];
-        geoDbCountryPath = "${config.services.geoipupdate.settings.DatabaseDirectory}/GeoLite2-Country.mmdb";
-      in
-      {
-        virtualHosts."${vaultwardenName}" = {
-          serverName = vaultwardenName;
-          forceSSL = true;
-          enableACME = true;
-          http3 = true;
-          kTLS = true;
-          locations."/" = {
-            proxyPass = "http://localhost:${toString config.services.vaultwarden.config.ROCKET_PORT}";
-            extraConfig = ''
-              ${forbidNotAllowedCountries}
-            '';
-          };
-        };
-        appendHttpConfig = ''
-          geoip2 ${geoDbCountryPath} {
-            auto_reload 5m;
-            $geoip2_country_code country iso_code;
-          }
-          map $geoip2_country_code $allowed_country {
-            default 0;
-            ${concatStringsSep "\n  " (map (c: "${c} 1;") allowedCountries)}
-          }
-        '';
-      };
     vaultwarden = {
       enable = true;
       dbBackend = "postgresql";

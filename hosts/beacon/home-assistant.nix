@@ -155,6 +155,11 @@ in
             proxyPass = "http://127.0.0.1:${toString haPort}";
             recommendedProxySettings = true;
             proxyWebsockets = true;
+            extraConfig = ''
+              if ($allowed_country = 0) {
+                return 403;
+              }
+            '';
           };
         };
       };
