@@ -223,8 +223,8 @@ in
         port = 3001;
         package = pkgs.hydra;
         notificationSender = mailAdress;
-        minimumDiskFree = 10;
-        minimumDiskFreeEvaluator = 15;
+        minimumDiskFree = 5;
+        minimumDiskFreeEvaluator = 10;
         hydraURL = "https://${hostName}";
         useSubstitutes = true;
         maxServers = 3;
@@ -279,7 +279,12 @@ in
       enable = true;
       queueRunnerAddr = "grpc://${config.services.hydra.queueRunner.grpc.address}:${toString config.services.hydra.queueRunner.grpc.port}";
       authorizationFile = config.sops.secrets.local-queue-runner-token.path;
-      settings.maxJobs = 1;
+
+      settings = {
+        maxJobs = 1;
+        storeAvailThreshold = 5.0;
+        buildDirAvailThreshold = 5.0;
+      };
     };
   };
 
