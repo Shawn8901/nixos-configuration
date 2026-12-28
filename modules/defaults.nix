@@ -39,6 +39,7 @@ lib.mkMerge [
     networking.hostId = substring 0 8 (hashString "md5" "${config.networking.hostName}");
     environment.defaultPackages = lib.mkForce [ ];
     boot = {
+      kernelPackages = pkgs.linuxPackages_7_3;
       enableContainers = lib.mkDefault false;
       tmp = {
         useTmpfs = lib.mkDefault true;

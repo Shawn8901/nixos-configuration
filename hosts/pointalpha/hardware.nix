@@ -6,7 +6,6 @@ in
   nixpkgs.hostPlatform.system = "x86_64-linux";
 
   boot = {
-    kernelPackages = pkgs.linuxPackages;
     extraModprobeConfig = ''
       options zfs zfs_arc_max=${toString (6 * _1GB)}
       options nct6775 force_id=0xd420
