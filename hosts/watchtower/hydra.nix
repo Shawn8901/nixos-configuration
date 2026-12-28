@@ -279,6 +279,7 @@ in
       enable = true;
       queueRunnerAddr = "grpc://${config.services.hydra.queueRunner.grpc.address}:${toString config.services.hydra.queueRunner.grpc.port}";
       authorizationFile = config.sops.secrets.local-queue-runner-token.path;
+      settings.maxJobs = 1;
     };
   };
 
@@ -299,8 +300,6 @@ in
     settings = {
       keep-outputs = true;
       keep-derivations = true;
-      cores = 2;
-      max-jobs = 1;
     };
     extraOptions =
       let
