@@ -227,6 +227,9 @@ in
         minimumDiskFreeEvaluator = 15;
         hydraURL = "https://${hostName}";
         useSubstitutes = true;
+        maxServers = 3;
+        minSpareServers = 1;
+        maxSpareServers = 2;
         queueRunner.settings = {
           maxOutputSize = (5 * 1024 * 1024 * 1024);
           maxUnsupportedTimeInS = (48 * 60 * 60);
