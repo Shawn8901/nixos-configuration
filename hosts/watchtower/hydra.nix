@@ -230,9 +230,11 @@ in
         maxServers = 3;
         minSpareServers = 1;
         maxSpareServers = 2;
+        ws.settings.maxDbConnections = 5;
         queueRunner.settings = {
           maxOutputSize = (5 * 1024 * 1024 * 1024);
           maxUnsupportedTimeInS = (48 * 60 * 60);
+          maxDbConnections = 5;
           tokenPaths = with config.sops.secrets; [
             local-queue-runner-token.path
             pointalpha-queue-runner-token.path
