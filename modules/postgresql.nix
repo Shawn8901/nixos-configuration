@@ -26,12 +26,12 @@
       ];
     };
 
-    environment.systemPackages = [
+    users.users.postgres.packages = [
       (pkgs.writeShellScriptBin "pg-refresh-collation" ''
         ${toString (
           map (database: " reindexdb -v -d  ${database};") config.services.postgresql.ensureDatabases
         )}
-        sudo -u postgres ${lib.getExe' config.services.postgresql.package "psql"} -c '
+        ${lib.getExe' config.services.postgresql.package "psql"} -c '
         ALTER DATABASE "template1" REFRESH COLLATION VERSION;
         ${
           toString (
