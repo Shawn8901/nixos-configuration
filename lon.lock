@@ -27,16 +27,16 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "master",
-      "revision": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
-      "url": "https://github.com/nix-community/home-manager/archive/3162f22b2dec3fb49ae04d8b03f50a3cc251f086.tar.gz",
-      "hash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE="
+      "revision": "0b8ed64e63c69c08426845e583ea89c4f117bb5f",
+      "url": "https://github.com/nix-community/home-manager/archive/0b8ed64e63c69c08426845e583ea89c4f117bb5f.tar.gz",
+      "hash": "sha256-ne9AGKDSeXO0wPx9gVxiqzxYqrwkGW2SnZK8N5KFZOU="
     },
     "nixpkgs": {
       "type": "Tarball",
       "fetchType": "tarball",
       "origin": "https://channel.hydra.pointjig.de/nixos-unstable-custom/nixexprs.tar.zst",
-      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1152072.070415420ca9.tar.zst?narHash=&lastModified=1798499882",
-      "hash": "sha256-4NGo7jmSRSa0Rn6d86JAi15GHQrnWgtqC1OunJYFh10="
+      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1153845.8c9c3e5a102b.tar.zst?narHash=sha256-oo6AiGy48orVRBakAHP/x+u8cokfOVJa/CjQHFo7bGM=&lastModified=1798547636",
+      "hash": "sha256-oo6AiGy48orVRBakAHP/x+u8cokfOVJa/CjQHFo7bGM="
     },
     "preservation": {
       "type": "GitHub",
@@ -52,10 +52,10 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "0753b1da2614dba6758a2410ee517e82ae23228e",
+      "revision": "d8c7b1322b210d27ad76bf94ed9b786c989c586d",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-/jiAGhX+KANm0/34fsXAN9oJ86dki6cy2iR1SOWgaRo=",
-      "lastModified": 1798430571,
+      "hash": "sha256-rxBGFfR+mlelFjalHEVWAyf3+qpbSZ2xsjXK6g9lIv0=",
+      "lastModified": 1798516967,
       "submodules": false
     },
     "snm": {
