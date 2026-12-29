@@ -21,8 +21,6 @@
   config = lib.mkIf (config.includes.desktop.enable) (
     lib.mkMerge [
       {
-        nixpkgs.config.rocmSupport = true;
-
         includes.desktop = {
           audio.enable = lib.mkDefault true;
           coding.enable = lib.mkDefault true;
