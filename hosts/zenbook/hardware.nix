@@ -47,6 +47,7 @@
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
+    tmp.useTmpfs = false;
   };
 
   fileSystems."/var/log".neededForBoot = true;
