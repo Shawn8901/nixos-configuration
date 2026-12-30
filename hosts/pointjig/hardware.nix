@@ -1,4 +1,7 @@
 { modulesPath, pkgs, ... }:
+let
+  _1GB = 1024 * 1024 * 1024;
+in
 {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
@@ -18,6 +21,9 @@
       package = pkgs.zfs;
       forceImportRoot = false;
     };
+    extraModprobeConfig = ''
+      options zfs zfs_arc_max=${toString (2 * _1GB)}
+    '';
   };
   hardware.facter.reportPath = ./facter.json;
 

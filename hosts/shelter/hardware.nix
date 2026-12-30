@@ -1,4 +1,7 @@
 { modulesPath, ... }:
+let
+  _1MB = 1024 * 1024;
+in
 {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
@@ -14,7 +17,7 @@
       forceImportRoot = false;
     };
     extraModprobeConfig = ''
-      options zfs zfs_arc_max=134217728
+      options zfs zfs_arc_max=${toString (64 * _1MB)}
     '';
     supportedFilesystems = [ "zfs" ];
     loader.grub.enable = true;

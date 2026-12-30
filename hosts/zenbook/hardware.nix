@@ -3,6 +3,9 @@
   modulesPath,
   ...
 }:
+let
+  _1GB = 1024 * 1024 * 1024;
+in
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
@@ -33,7 +36,7 @@
     ];
     blacklistedKernelModules = [ "k10temp" ];
     extraModprobeConfig = ''
-      options zfs zfs_arc_max=1610612736
+      options zfs zfs_arc_max=${toString _1GB}
     '';
     supportedFilesystems = [
       "zfs"

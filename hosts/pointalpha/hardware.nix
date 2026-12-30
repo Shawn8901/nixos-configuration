@@ -7,7 +7,7 @@ in
 
   boot = {
     extraModprobeConfig = ''
-      options zfs zfs_arc_max=${toString (6 * _1GB)}
+      options zfs zfs_arc_max=${toString (4 * _1GB)}
       options nct6775 force_id=0xd420
     '';
     supportedFilesystems = [

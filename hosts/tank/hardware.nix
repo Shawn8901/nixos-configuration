@@ -3,6 +3,9 @@
   modulesPath,
   ...
 }:
+let
+  _1GB = 1024 * 1024 * 1024;
+in
 {
   nixpkgs.hostPlatform.system = "x86_64-linux";
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
@@ -14,7 +17,7 @@
     ];
     extraModulePackages = with config.boot.kernelPackages; [ it87 ];
     extraModprobeConfig = ''
-      options zfs zfs_arc_max=2147483648
+      options zfs zfs_arc_max=${toString (2 * _1GB)}
       options it87 ignore_resource_conflict=1 force_id=0x8688
     '';
     supportedFilesystems = [
