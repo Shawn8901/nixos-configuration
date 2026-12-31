@@ -17,9 +17,9 @@
       "owner": "nix-community",
       "repo": "disko",
       "branch": "master",
-      "revision": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
-      "url": "https://github.com/nix-community/disko/archive/2e99380b326b8007a24c3ab27551a9de8c652e1c.tar.gz",
-      "hash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w="
+      "revision": "8eca3aab851775a085ffac33064f23d25af1ae5d",
+      "url": "https://github.com/nix-community/disko/archive/8eca3aab851775a085ffac33064f23d25af1ae5d.tar.gz",
+      "hash": "sha256-QAeC6HlmUwsCD/99BMtaN+iAP7cKx+dgJThEjwyKbn0="
     },
     "home-manager": {
       "type": "GitHub",
@@ -27,9 +27,9 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "master",
-      "revision": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
-      "url": "https://github.com/nix-community/home-manager/archive/92be9b8251824b857fdc27ace1b413b00a3a53d3.tar.gz",
-      "hash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI="
+      "revision": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
+      "url": "https://github.com/nix-community/home-manager/archive/74d075d0d6b249101f52b7c9c2ad9f3967442931.tar.gz",
+      "hash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck="
     },
     "nixpkgs": {
       "type": "Tarball",
@@ -52,10 +52,10 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "84b8bceed65384d33c5bc09eedd6858942c3755b",
+      "revision": "80182ba396a4f957a73f8f68d1a44dba3bfa7abd",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-qzhyEfn1cKGQIatL2mHv4y3/eiC8HXnZsqJs67DJISg=",
-      "lastModified": 1798603366,
+      "hash": "sha256-xZc7hKmoD9fKQ2YmLSnQyZhHa4NCy4Gke0cWGHEI990=",
+      "lastModified": 1798689760,
       "submodules": false
     },
     "snm": {
