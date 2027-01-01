@@ -35,8 +35,8 @@
       "type": "Tarball",
       "fetchType": "tarball",
       "origin": "https://channel.hydra.pointjig.de/nixos-unstable-custom/nixexprs.tar.zst",
-      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1155255.0ef17919dee4.tar.zst?narHash=sha256-SNhhq7cHULB+RM4Z/Q1tJvOM5HW448u89H5Wjs36YaQ=&lastModified=1798759559",
-      "hash": "sha256-SNhhq7cHULB+RM4Z/Q1tJvOM5HW448u89H5Wjs36YaQ="
+      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1156141.8c5fd23a7821.tar.zst?narHash=sha256-uBKboABXqJVoc/VQ8Kd9S18fpyVFZvIZG4noFoy7or8=&lastModified=1798834025",
+      "hash": "sha256-uBKboABXqJVoc/VQ8Kd9S18fpyVFZvIZG4noFoy7or8="
     },
     "preservation": {
       "type": "GitHub",
