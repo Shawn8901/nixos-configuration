@@ -104,6 +104,7 @@
       enable = true;
       layout = "up5401ea";
       package = pkgs.callPackage "${sources.asus-numberpad-driver}/nix" { waylandSupport = true; };
+      waylandDisplay = "wayland-1";
       defaultConfig = {
         main = {
           "activation_time" = "0.5";
@@ -123,6 +124,7 @@
     "scanner"
     "lp"
     "networkmanager"
+    "input"
   ];
 
   security.pam.services.sddm-autologin.text = lib.mkForce ''
