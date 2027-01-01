@@ -7,9 +7,9 @@
       "owner": "asus-linux-drivers",
       "repo": "asus-numberpad-driver",
       "branch": "master",
-      "revision": "28615b49e59aaf81034d665a03c22bb9afffe34f",
-      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/28615b49e59aaf81034d665a03c22bb9afffe34f.tar.gz",
-      "hash": "sha256-2T0BDELIJVY7bwEJYxL0v2w9MbW0Rc6XcbelAl2J4fY="
+      "revision": "11c239a130fc6b06823dcc8e65ba08a9078e1bc9",
+      "url": "https://github.com/asus-linux-drivers/asus-numberpad-driver/archive/11c239a130fc6b06823dcc8e65ba08a9078e1bc9.tar.gz",
+      "hash": "sha256-gJ/eCJG+g+jw5/RzPyk10Jvcc1LgJnIm0pDmBxCxSvU="
     },
     "disko": {
       "type": "GitHub",
@@ -27,16 +27,16 @@
       "owner": "nix-community",
       "repo": "home-manager",
       "branch": "master",
-      "revision": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
-      "url": "https://github.com/nix-community/home-manager/archive/74d075d0d6b249101f52b7c9c2ad9f3967442931.tar.gz",
-      "hash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck="
+      "revision": "4b19d9a87173599cbc6fe1b58d6ca4515d93fdd5",
+      "url": "https://github.com/nix-community/home-manager/archive/4b19d9a87173599cbc6fe1b58d6ca4515d93fdd5.tar.gz",
+      "hash": "sha256-tpjTkpqqz2Ycv+to7TDnCtRO4O4UtjpN5cqQ5/bnE6k="
     },
     "nixpkgs": {
       "type": "Tarball",
       "fetchType": "tarball",
       "origin": "https://channel.hydra.pointjig.de/nixos-unstable-custom/nixexprs.tar.zst",
-      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1155255.c53447d6f95b.tar.zst?narHash=&lastModified=1798665127",
-      "hash": "sha256-AENmaJG99Tko762PbGhnSYwaWZAPq59luG03ibs2cNI="
+      "url": "https://channel.hydra.pointjig.de/nixos-unstable-custom/tarballs/nixos-27.05pre1155255.0ef17919dee4.tar.zst?narHash=sha256-SNhhq7cHULB+RM4Z/Q1tJvOM5HW448u89H5Wjs36YaQ=&lastModified=1798759559",
+      "hash": "sha256-SNhhq7cHULB+RM4Z/Q1tJvOM5HW448u89H5Wjs36YaQ="
     },
     "preservation": {
       "type": "GitHub",
@@ -52,10 +52,10 @@
       "type": "Git",
       "fetchType": "git",
       "branch": "master",
-      "revision": "80182ba396a4f957a73f8f68d1a44dba3bfa7abd",
+      "revision": "9f1244e1fe320d36558307771a81a8d29aa63257",
       "url": "https://gitlab.com/rycee/nur-expressions.git",
-      "hash": "sha256-xZc7hKmoD9fKQ2YmLSnQyZhHa4NCy4Gke0cWGHEI990=",
-      "lastModified": 1798689760,
+      "hash": "sha256-tJpWT5NnJkmaxnQoOc+lexsGghUfSRQzoUDSKvo49Jw=",
+      "lastModified": 1798776163,
       "submodules": false
     },
     "snm": {
